@@ -1,0 +1,63 @@
+[Title] LUMIPOP
+[Site] pipygames.com
+[Category] Puzzle / Bubble Shooter · Match-3 · Casual
+[Platform] Web (HTML5 / WebGL, desktop & mobile browsers, playable offline)
+[Languages] English (default) · 简体中文 via ?lang=zh
+[Engine] Three.js r160 — all art, audio and code original
+
+■ About
+LUMIPOP is a 3D bubble-rescue odyssey across four hand-built sky gardens. 
+The lumis — small glowing creatures — have been sealed inside drifting bubble 
+clusters. Aim, bank shots off the walls, and match three or more bubbles of 
+the same colour to burst them and set the lumis free.
+
+Across 16 stages you climb from the dew-soaked meadows to a dying ember 
+garden, meeting a warden at the end of every world. Each warden guards the 
+sky with its own trick: hanging clusters, stone shells, frozen bubbles, 
+bombs and rainbow orbs. Gentle at first, gently meaner later — no timers, 
+no energy, just you versus the cluster.
+
+Everything you see and hear was made for this game: GLSL jelly characters, 
+procedurally built islands and bosses, and an original soundtrack. No ripped 
+assets, no downloads, no account. Pick it up in a browser and play.
+
+■ How to play
+1. Move the pointer (or A/D) to aim the cannon. A dotted guide shows the 
+   first bounce, so wall shots are your friend.
+2. Click, tap or press Space to shoot. The bubble sticks to the nearest 
+   cell and any group of three or more matching colours pops.
+3. Bubbles left hanging without a connection to the ceiling drop away — 
+   sometimes that is worth more than the match itself.
+4. Free every lumi on the board before you run out of shots. Shots left 
+   over decide your star rating; bosses lose health with every bubble you 
+   pop.
+5. Press X or tap NEXT to swap the loaded bubble with the one on deck. 
+   Plan two shots ahead.
+6. Boosters: Bomb (1) bursts a small radius, Rainbow (2) matches any colour, 
+   Fireball (3) burns a straight path through the cluster. Coins you earn 
+   buy permanent upgrades in the Bubble Cart.
+7. Keys: A/D aim · Space shoot · X swap · 1/2/3 boosters · P pause · M mute.
+
+■ Sky worlds & wardens
+- Dewdrop Meadow — Mossjaw, Warden of the Dewdrop Meadow (Stage 4)
+- Coral Cove — Corallux, Queen of the Coral Cove (Stage 8)
+- Frostwhisper Peaks — Frostmaw, The Long Winter's Keeper (Stage 12)
+- Ember Bloom — Cinderwing, The Last Ember (Stage 16)
+
+■ Features
+- 16 hand-built stages across 4 sky worlds, each with its own hazards
+- 4 boss wardens with distinct attack patterns and personalities
+- 3-star scoring, persistent coins, permanent upgrades and stage unlocks
+- Three boosters — Bomb, Rainbow, Fireball — with an in-run swap mechanic
+- GLSL jelly characters, floating islands, clouds and particle bursts
+- Original soundtrack and 15 sound effects, all generated for LUMIPOP
+- Optional player name + 1080×1080 brag card for sharing runs
+- Share to Facebook, Reddit, X, Instagram, TikTok, YouTube and WhatsApp
+- English and Simplified Chinese, switchable only by URL (?lang=zh)
+- Fully offline single-player; no account, no ads, no install
+
+■ SEO keywords (EN)
+lumipop, bubble shooter, 3D bubble game, bubble pop game, rescue game, 
+free browser game, casual puzzle, sky garden, three.js game, 
+bubble shooter online, match 3 bubbles, bubble game no download, 
+offline browser game, free puzzle game, pipygames

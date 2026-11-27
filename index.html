@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0a2629" />
+  <title>LUMIPOP — A 3D Bubble Rescue Odyssey</title>
+  <meta name="description" content="LUMIPOP is a free 3D bubble shooter. Bank shots, pop glossy bubbles, rescue adorable lumis and face four sky wardens across 16 hand-built stages." />
+  <meta name="keywords" content="lumipop, bubble shooter, 3D bubble game, bubble pop game, rescue game, free browser game, casual puzzle, three.js game" />
+  <meta name="author" content="Pipy Games" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LUMIPOP" />
+  <meta property="og:title" content="LUMIPOP — A 3D Bubble Rescue Odyssey" />
+  <meta property="og:description" content="Pop the bubbles. Free the lumis. A cozy 3D bubble odyssey across four floating sky gardens." />
+  <meta property="og:image" content="assets/images/keyart-wide.jpg" />
+  <meta property="og:url" content="https://pipygames.com" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LUMIPOP — A 3D Bubble Rescue Odyssey" />
+  <meta name="twitter:description" content="Pop glossy bubbles, rescue lumis and face four sky wardens in this free 3D browser game." />
+  <meta name="twitter:image" content="assets/images/keyart-wide.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23eafff8'/%3E%3Cstop offset='.45' stop-color='%2355e0a0'/%3E%3Cstop offset='1' stop-color='%231d8f7a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='34' r='24' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='24' r='7' fill='%23ffffff' opacity='.7'/%3E%3Cellipse cx='32' cy='56' rx='13' ry='4' fill='%23123b3a' opacity='.18'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="src/sdk/sdk-styles.css" />
+  <script type="importmap">
+  { "imports": { "three": "./lib/three.module.js" } }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "LUMIPOP",
+    "alternateName": "光泡奇旅",
+    "url": "https://pipygames.com",
+    "image": "assets/images/keyart-wide.jpg",
+    "description": "A free 3D bubble shooter across four floating sky gardens. Bank shots, pop glossy bubbles, rescue trapped lumis and face four wardens in 16 stages.",
+    "genre": ["Casual", "Puzzle", "Bubble Shooter"],
+    "gamePlatform": "Web browser",
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Pipy Games", "url": "https://pipygames.com" }
+  }
+  </script>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.2 5.4a1 1 0 0 1 1.53-.85l8.1 5.4a1.3 1.3 0 0 1 0 2.1l-8.1 5.4a1 1 0 0 1-1.53-.85z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="2"/><rect x="13.8" y="5" width="4.2" height="14" rx="2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.3L12 5.4v13.2L7.3 14.5H4z"/><path d="M15.4 8.4a5 5 0 0 1 0 7.2M17.9 5.9a8.6 8.6 0 0 1 0 12.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.3L12 5.4v13.2L7.3 14.5H4z"/><path d="m15.5 9 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.3 2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.95 1.03-6L3.3 9.7l6-.9z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.2" y="10.3" width="13.6" height="9.9" rx="3"/><path d="M8.4 10.3V8a3.6 3.6 0 0 1 7.2 0v2.3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v9.2M9.4 9.4c0-1.1 1.1-1.9 2.6-1.9s2.6.7 2.6 1.8c0 2.7-5.2 1.3-5.2 4 0 1.1 1.1 1.9 2.6 1.9s2.6-.8 2.6-1.9" fill="none" stroke="#0f3a37" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="6" r="2.7"/><circle cx="6.5" cy="12" r="2.7"/><circle cx="17.5" cy="18" r="2.7"/><path d="m9 10.7 6-3.4M9 13.3l6 3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M8.7 8V6.8a3.3 3.3 0 0 1 6.6 0V8" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.7 2.7 0 1 1 4.2 2.3c-.9.6-1.6 1.1-1.6 2.3" fill="none" stroke="#0f3a37" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.15" fill="#0f3a37"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.4 6.4 11.2 11.2M17.6 6.4 6.4 17.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5.5 6.6 6.5L9 18.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 11 8.5-7 8.5 7v8.3a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M9.4 20v-6h5.2v6" fill="none" stroke="#0f3a37" stroke-width="1.8"/></symbol>
+    <symbol id="i-bomb" viewBox="0 0 24 24"><circle cx="10.5" cy="14" r="6.5"/><path d="M14.5 7.5 17 5m-1-2 4 3.4M17.8 3.2l.9-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8.3" cy="11.8" r="1.5" fill="rgba(255,255,255,.8)"/></symbol>
+    <symbol id="i-rainbow" viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0M7.2 18a4.8 4.8 0 0 1 9.6 0M10.4 18a1.6 1.6 0 0 1 3.2 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12.2 2.8c.5 3.4-2.4 4.6-2.5 7.2 0 .9.4 1.6 1 2.1-.3-2 1-3.2 1.9-4.2.2 2.8 3.9 4.1 3.9 8.1a5.2 5.2 0 0 1-10.4.2c0-3 1.6-4.7 3.1-6.4 1.7-1.9 3.1-3.7 3-7z"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.2h13.5m0 0-3.2-3.2m3.2 3.2-3.2 3.2M20 15.8H6.5m0 0 3.2-3.2m-3.2 3.2 3.2 3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.6 12.4 5 5L19.6 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5.2c0 3 1.2 5.2 3.9 5.6M16 5h2.8c0 3-1.2 5.2-3.9 5.6M12 13v4m-4 4h8l-1-3.2H9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.4 9.5h17.2M3.4 14.5h17.2M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z" fill="none" stroke="#0f3a37" stroke-width="1.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4C8.3 17.6 3.4 14 3.4 9.3A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.6 2.8c0 4.7-4.9 8.3-8.6 11.1z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.1"/><path d="M12 1.8v3.6M12 18.6v3.6M1.8 12h3.6M18.6 12h3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <canvas id="game-canvas" aria-label="Lumipop game board"></canvas>
+  <div id="bg-wash" aria-hidden="true"></div>
+
+  <div id="splash" class="splash">
+    <div id="splash-art" class="splash-art" aria-hidden="true"></div>
+    <div class="splash-shade" aria-hidden="true"></div>
+    <div class="splash-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <main class="splash-card" role="main">
+      <a class="splash-site" href="https://pipygames.com" target="_blank" rel="noopener">
+        <span class="site-dot"></span><span>pipygames.com</span>
+      </a>
+      <div class="splash-brand">
+        <span class="splash-kicker" data-i18n="menu.badge">16 stages · 4 wardens</span>
+        <h1 class="logo" data-i18n="brand.name">LUMIPOP</h1>
+        <p class="splash-tag" data-i18n="brand.tagline">Pop the bubbles. Free the lumis.</p>
+      </div>
+      <div class="boot-panel">
+        <div class="boot-head">
+          <span id="boot-stage" data-i18n="boot.stage.engine">Waking the garden</span>
+          <span id="boot-pct" class="boot-pct">0%</span>
+        </div>
+        <div class="boot-bar"><i id="boot-fill"></i></div>
+        <div class="boot-health">
+          <div class="health-mark" aria-hidden="true">!</div>
+          <div>
+            <b data-i18n="boot.healthTitle">HEALTH ADVISORY / 健康游戏忠告</b>
+            <p data-i18n="boot.healthText">Avoid unhealthy or pirated games. Protect your privacy, stretch every 30 minutes, and play in moderation.</p>
+          </div>
+        </div>
+        <p id="boot-error" class="boot-error hidden" data-i18n="boot.failedHint">Please refresh, or try a browser with WebGL enabled.</p>
+        <button id="boot-play" class="btn btn-primary btn-play hidden" type="button">
+          <svg class="ico"><use href="#i-play"></use></svg>
+          <span data-i18n="boot.play">Play</span>
+        </button>
+        <p class="boot-note"><span data-i18n="boot.visit">Now blooming at</span> <a href="https://pipygames.com" target="_blank" rel="noopener">pipygames.com</a></p>
+      </div>
+    </main>
+    <p class="splash-foot" data-i18n="footer.health">Healthy gaming: breaks every 30 minutes, no loot boxes, no chat.</p>
+  </div>
+
+  <div id="app" class="app hidden">
+    <!-- ================= MENU ================= -->
+    <section id="menu-screen" class="menu-screen hidden" aria-label="Main menu">
+      <div class="menu-shell">
+        <header class="menu-top">
+          <div class="brand-lockup">
+            <span class="brand-orb" aria-hidden="true"></span>
+            <div>
+              <b class="brand-word" data-i18n="brand.name">LUMIPOP</b>
+              <small>PIPY GAMES</small>
+            </div>
+          </div>
+          <div class="menu-wallet">
+            <span class="wallet-chip"><svg class="ico coin"><use href="#i-coin"></use></svg><b id="menu-coins">0</b></span>
+            <span class="wallet-chip"><svg class="ico star"><use href="#i-star"></use></svg><b id="menu-stars">0</b></span>
+          </div>
+          <div class="menu-tools">
+            <button id="menu-sound" class="icon-btn glass" type="button" aria-label="Toggle sound">
+              <svg class="ico when-on"><use href="#i-sound"></use></svg>
+              <svg class="ico when-off"><use href="#i-mute"></use></svg>
+            </button>
+            <button id="menu-share" class="icon-btn glass" type="button" aria-label="Share">
+              <svg class="ico"><use href="#i-share"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="menu-hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="pulse-dot"></span><span data-i18n="brand.sub">A cozy 3D bubble odyssey across four floating sky gardens.</span></p>
+            <h2 class="hero-title"><span class="logo-gradient" data-i18n="brand.name">LUMIPOP</span></h2>
+            <p class="hero-tag" data-i18n="brand.tagline">Pop the bubbles. Free the lumis.</p>
+            <div class="hero-cta">
+              <button id="menu-continue" class="btn btn-primary btn-continue" type="button">
+                <span class="continue-orb"><svg class="ico"><use href="#i-play"></use></svg></span>
+                <span class="continue-text">
+                  <small data-i18n="menu.continue">Continue</small>
+                  <b id="menu-continue-title">Stage 1</b>
+                  <em id="menu-continue-sub">First Bubbles</em>
+                </span>
+                <svg class="ico arrow"><use href="#i-chevron"></use></svg>
+              </button>
+              <div class="hero-actions">
+                <button id="menu-shop" class="btn btn-ghost" type="button"><svg class="ico"><use href="#i-shop"></use></svg><span data-i18n="menu.shop">Shop</span></button>
+                <button id="menu-how" class="btn btn-ghost" type="button"><svg class="ico"><use href="#i-help"></use></svg><span data-i18n="menu.how">How to play</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="hero-art-frame">
+              <img id="menu-keyart" alt="Lumipop sky gardens" draggable="false" />
+              <span class="hero-badge"><svg class="ico"><use href="#i-trophy"></use></svg><span data-i18n="menu.badge">16 stages · 4 wardens</span></span>
+            </div>
+            <div class="hero-progress">
+              <div class="hero-progress-top"><span data-i18n="menu.journey">Sky gardens</span><b id="menu-progress">0 of 16 stages cleared</b></div>
+              <div class="progress-track"><i id="menu-progress-fill"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="journey">
+          <div class="journey-head">
+            <div>
+              <h3 data-i18n="menu.journey">Sky gardens</h3>
+              <p data-i18n="menu.mapHint">Pick any unlocked stage</p>
+            </div>
+            <span class="journey-stars"><svg class="ico star"><use href="#i-star"></use></svg><b id="menu-stars-total">0</b><span data-i18n="menu.stars">stars</span></span>
+          </div>
+          <div id="world-grid" class="world-grid"></div>
+        </section>
+
+        <footer class="menu-foot">
+          <p><span data-i18n="footer.health">Healthy gaming: breaks every 30 minutes, no loot boxes, no chat.</span></p>
+          <p><span data-i18n="footer.made">Made with care by Pipy Games</span> · <a href="https://pipygames.com" target="_blank" rel="noopener">pipygames.com</a></p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================= HUD ================= -->
+    <section id="hud" class="hud hidden" aria-label="Game HUD">
+      <div class="hud-frame">
+        <div class="hud-top">
+          <div class="hud-cluster left">
+            <div class="hud-avatar" aria-hidden="true"><span id="hud-avatar-letter">P</span></div>
+            <div class="coin-pill" aria-label="Coins">
+              <svg class="ico coin" aria-hidden="true"><use href="#i-coin"></use></svg>
+              <b id="hud-coins">0</b>
+            </div>
+          </div>
+          <div class="level-card glass">
+            <div class="level-head">
+              <span id="hud-stage" class="stage-number">STAGE 1</span>
+              <span class="level-sep" aria-hidden="true">·</span>
+              <b id="hud-level-name" class="stage-name">First Bubbles</b>
+            </div>
+            <div class="level-main">
+              <b id="hud-score" class="level-score">0</b>
+              <span class="level-meter" aria-hidden="true"><i id="hud-goal-fill"></i></span>
+              <span id="hud-stars" class="hud-stars" aria-hidden="true">
+                <svg class="ico"><use href="#i-star"></use></svg>
+                <svg class="ico"><use href="#i-star"></use></svg>
+                <svg class="ico"><use href="#i-star"></use></svg>
+              </span>
+            </div>
+            <span id="hud-goal" class="level-goal">Pop three or more</span>
+          </div>
+          <div class="hud-cluster right">
+            <button id="hud-mute" class="icon-btn glass" type="button" aria-label="Toggle sound">
+              <svg class="ico when-on"><use href="#i-sound"></use></svg>
+              <svg class="ico when-off"><use href="#i-mute"></use></svg>
+            </button>
+            <button id="hud-pause" class="icon-btn glass" type="button" aria-label="Pause game"><svg class="ico"><use href="#i-pause"></use></svg></button>
+          </div>
+        </div>
+
+        <div id="hud-boss" class="boss-hud hidden">
+          <div class="boss-hud-top">
+            <span class="boss-tag"><svg class="ico"><use href="#i-heart"></use></svg><span data-i18n="hud.boss">WARDEN</span></span>
+            <b id="hud-boss-name">Mossjaw</b>
+            <span id="hud-boss-num" class="boss-num">42 / 42</span>
+          </div>
+          <div class="boss-track"><i id="hud-boss-fill"></i></div>
+        </div>
+
+        <div id="hud-shots-card" class="shots-badge" aria-live="polite">
+          <span data-i18n="hud.shots">SHOTS</span>
+          <b id="hud-shots">32</b>
+        </div>
+        <div class="hud-bottom">
+          <div class="hud-controls">
+            <div class="hud-actions">
+              <button id="hud-extra" class="btn btn-ad hidden" type="button">
+                <svg class="ico"><use href="#i-plus"></use></svg><span>+5</span>
+              </button>
+              <button id="btn-swap" class="swap-card glass" type="button" aria-label="Swap current and next bubble">
+                <span class="ammo-pair">
+                  <i id="ammo-current" class="ammo-dot"></i>
+                  <i id="ammo-next" class="ammo-dot next"></i>
+                </span>
+                <span class="swap-text"><b data-i18n="hud.next">NEXT</b><small data-i18n="boost.swap">Swap bubbles</small></span>
+                <svg class="ico swap-ico"><use href="#i-swap"></use></svg>
+              </button>
+            </div>
+            <div class="hud-boosters">
+              <button class="booster glass" data-booster="bomb" type="button" aria-label="Use bomb booster">
+                <span class="booster-icon bomb"><svg class="ico"><use href="#i-bomb"></use></svg></span>
+                <span class="booster-label" data-i18n="boost.bomb">Bomb</span>
+                <b class="booster-count">1</b>
+              </button>
+              <button class="booster glass" data-booster="rainbow" type="button" aria-label="Use rainbow booster">
+                <span class="booster-icon rainbow"><svg class="ico"><use href="#i-rainbow"></use></svg></span>
+                <span class="booster-label" data-i18n="boost.rainbow">Rainbow</span>
+                <b class="booster-count">1</b>
+              </button>
+              <button class="booster glass" data-booster="fire" type="button" aria-label="Use fireball booster">
+                <span class="booster-icon fire"><svg class="ico"><use href="#i-fire"></use></svg></span>
+                <span class="booster-label" data-i18n="boost.fire">Fireball</span>
+                <b class="booster-count">1</b>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hud-tip" class="tip-strip hidden"><span class="tip-spark"></span><span id="hud-tip-text"></span></div>
+      <div id="combo-pop" class="combo-pop hidden">COMBO ×2</div>
+      <div id="rescue-banner" class="rescue-banner hidden"><svg class="ico"><use href="#i-star"></use></svg><span data-i18n="critter.freed">Lumi freed!</span></div>
+      <div id="danger-vignette" class="danger-vignette" aria-hidden="true"></div>
+    </section>
+
+    <!-- ================= BOSS INTRO ================= -->
+    <section id="screen-boss" class="screen modal hidden" role="dialog" aria-modal="true">
+      <div class="boss-intro-card">
+        <div class="boss-portrait-wrap">
+          <img id="boss-portrait" alt="" draggable="false" />
+          <div class="boss-glow"></div>
+        </div>
+        <div class="boss-intro-copy">
+          <span class="kicker"><svg class="ico"><use href="#i-globe"></use></svg><span id="boss-stage">STAGE 4</span> · <span data-i18n="boss.intro">A warden stirs</span></span>
+          <h2 id="boss-name">Mossjaw</h2>
+          <p id="boss-title" class="boss-subtitle">Warden of the Dewdrop Meadow</p>
+          <p id="boss-line" class="boss-line"></p>
+          <button id="boss-fight" class="btn btn-primary btn-wide" type="button"><svg class="ico"><use href="#i-play"></use></svg><span data-i18n="boss.fight">Face the warden</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAUSE ================= -->
+    <section id="screen-pause" class="screen modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card narrow">
+        <div class="modal-head">
+          <div><span class="kicker" data-i18n="pause.title">A little breather</span><h2 data-i18n="pause.title">A little breather</h2></div>
+          <button class="icon-btn close-btn" data-close="pause" type="button" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="pause-buttons">
+          <button id="pause-resume" class="btn btn-primary btn-wide" type="button"><svg class="ico"><use href="#i-play"></use></svg><span data-i18n="pause.resume">Resume</span></button>
+          <button id="pause-restart" class="btn btn-ghost btn-wide" type="button"><span data-i18n="pause.restart">Restart stage</span></button>
+          <button id="pause-how" class="btn btn-ghost btn-wide" type="button"><svg class="ico"><use href="#i-help"></use></svg><span data-i18n="pause.how">How to play</span></button>
+          <button id="pause-sound" class="btn btn-ghost btn-wide" type="button">
+            <svg class="ico when-on"><use href="#i-sound"></use></svg><svg class="ico when-off"><use href="#i-mute"></use></svg>
+            <span data-i18n="pause.sound">Sound</span>
+          </button>
+          <button id="pause-quit" class="btn btn-ghost btn-wide danger" type="button"><svg class="ico"><use href="#i-home"></use></svg><span data-i18n="pause.quit">Back to gardens</span></button>
+        </div>
+        <p class="modal-note"><svg class="ico"><use href="#i-check"></use></svg><span data-i18n="pause.saved">Progress saves automatically</span></p>
+      </div>
+    </section>
+
+    <!-- ================= WIN ================= -->
+    <section id="screen-win" class="screen modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card win-card">
+        <div class="win-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span id="win-kicker" class="kicker">STAGE 1</span>
+        <h2 id="win-title">Stage cleared</h2>
+        <p id="win-body" class="win-body hidden"></p>
+        <div id="win-stars" class="big-stars" aria-label="Stars earned"></div>
+        <div class="win-stats">
+          <div><span data-i18n="win.score">Score</span><b id="win-score">0</b></div>
+          <div><span data-i18n="menu.coins">Coins</span><b id="win-coins">+0</b></div>
+          <div><span data-i18n="win.rescued">Lumis freed</span><b id="win-rescued">0</b></div>
+        </div>
+        <p id="win-star-hint" class="star-hint" data-i18n="win.starHint">Clear with more shots left for another star.</p>
+        <div class="win-actions">
+          <button id="win-next" class="btn btn-primary btn-wide" type="button"><span data-i18n="win.next">Next stage</span><svg class="ico"><use href="#i-chevron"></use></svg></button>
+          <div class="win-sub-actions">
+            <button id="win-replay" class="btn btn-ghost" type="button"><span data-i18n="win.replay">Replay</span></button>
+            <button id="win-share" class="btn btn-ghost" type="button"><svg class="ico"><use href="#i-share"></use></svg><span data-i18n="win.share">Share the win</span></button>
+            <button id="win-map" class="btn btn-ghost" type="button"><svg class="ico"><use href="#i-home"></use></svg><span data-i18n="win.map">Sky gardens</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOSE ================= -->
+    <section id="screen-lose" class="screen modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card lose-card">
+        <div class="momo-sad" aria-hidden="true">
+          <span class="momo-eye left"></span><span class="momo-eye right"></span><span class="momo-mouth"></span>
+        </div>
+        <span id="lose-kicker" class="kicker">STAGE 1</span>
+        <h2 id="lose-title">Out of shots</h2>
+        <p id="lose-desc" class="lose-desc">The bubbles won this round. The garden will wait.</p>
+        <div id="lose-stats" class="lose-stats"></div>
+        <button id="lose-revive" class="btn btn-ad btn-wide hidden" type="button"><svg class="ico"><use href="#i-play"></use></svg><span>Watch an ad · +6 shots</span></button>
+        <button id="lose-retry" class="btn btn-primary btn-wide" type="button"><span data-i18n="lose.retry">Try again</span><svg class="ico"><use href="#i-chevron"></use></svg></button>
+        <div class="win-sub-actions">
+          <button id="lose-share" class="btn btn-ghost" type="button"><svg class="ico"><use href="#i-share"></use></svg><span data-i18n="lose.share">Share the attempt</span></button>
+          <button id="lose-map" class="btn btn-ghost" type="button"><svg class="ico"><use href="#i-home"></use></svg><span data-i18n="lose.map">Take a break</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHOP ================= -->
+    <section id="screen-shop" class="screen modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card shop-card">
+        <div class="modal-head">
+          <div>
+            <span class="kicker"><svg class="ico"><use href="#i-shop"></use></svg><span data-i18n="shop.title">The Bubble Cart</span></span>
+            <h2 data-i18n="shop.title">The Bubble Cart</h2>
+            <p class="modal-sub" data-i18n="shop.subtitle">Permanent little upgrades, bought with popped-bubble coins.</p>
+          </div>
+          <div class="shop-head-right">
+            <span class="wallet-chip big"><svg class="ico coin"><use href="#i-coin"></use></svg><b id="shop-balance">0</b></span>
+            <button class="icon-btn close-btn" data-close="shop" type="button" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button>
+          </div>
+        </div>
+        <div id="shop-list" class="shop-list"></div>
+        <p class="shop-earn"><svg class="ico"><use href="#i-coin"></use></svg><span data-i18n="shop.earn">Pop bubbles and free lumis to earn coins.</span></p>
+      </div>
+    </section>
+
+    <!-- ================= HOW TO ================= -->
+    <section id="screen-how" class="screen modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card how-card">
+        <div class="modal-head">
+          <div><span class="kicker" data-i18n="howTo.title">How to play</span><h2 data-i18n="howTo.title">How to play</h2></div>
+          <button class="icon-btn close-btn" data-close="how" type="button" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="how-goals">
+          <article><span class="goal-orb clear"></span><b data-i18n="howTo.goalClearTitle">Clear</b><p data-i18n="howTo.goalClear">Pop every bubble on the board.</p></article>
+          <article><span class="goal-orb rescue"><svg class="ico"><use href="#i-star"></use></svg></span><b data-i18n="howTo.goalRescueTitle">Rescue</b><p data-i18n="howTo.goalRescue">Pop or drop the bubbles holding trapped lumis.</p></article>
+          <article><span class="goal-orb boss"><svg class="ico"><use href="#i-heart"></use></svg></span><b data-i18n="howTo.goalBossTitle">Warden</b><p data-i18n="howTo.goalBoss">Every pop damages the warden.</p></article>
+        </div>
+        <div class="how-columns">
+          <div class="how-block">
+            <h3 data-i18n="howTo.controls">Controls</h3>
+            <p data-i18n="howTo.mouse">Move to aim · click to shoot · X or NEXT to swap · 1/2/3 boosters</p>
+            <p data-i18n="howTo.keys">A/D aim · Space shoot · X swap · 1/2/3 boosters · P pause · M mute</p>
+            <p data-i18n="howTo.touch">Drag to aim · release to shoot · tap boosters and NEXT</p>
+          </div>
+          <div class="how-block">
+            <h3 data-i18n="howTo.tipsTitle">Three little secrets</h3>
+            <ol>
+              <li data-i18n="howTo.tip1">Bank shots off the walls.</li>
+              <li data-i18n="howTo.tip2">Dropping a group is worth more than popping it.</li>
+              <li data-i18n="howTo.tip3">Bombs clear stone. Rainbow shots bridge impossible colours.</li>
+            </ol>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-wide" data-close="how" type="button"><span data-i18n="howTo.title">How to play</span><svg class="ico"><use href="#i-check"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- ================= SHARE ================= -->
+    <section id="screen-share" class="screen modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card share-card">
+        <div class="modal-head">
+          <div><span class="kicker"><svg class="ico"><use href="#i-share"></use></svg><span data-i18n="share.title">Pass the sunshine</span></span><h2 data-i18n="share.title">Pass the sunshine</h2><p class="modal-sub" data-i18n="share.subtitle">Add your name, grab a brag card, and challenge a friend.</p></div>
+          <button class="icon-btn close-btn" data-close="share" type="button" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="share-layout">
+          <div class="share-preview">
+            <canvas id="share-canvas" width="1080" height="1080" aria-label="Brag card preview"></canvas>
+          </div>
+          <div class="share-controls">
+            <label class="field-label" for="share-name" data-i18n="share.name">Your name (optional)</label>
+            <input id="share-name" class="name-input" type="text" maxlength="16" autocomplete="nickname" data-i18n-placeholder="share.namePlaceholder" placeholder="Sky popper" />
+            <div class="share-primary">
+              <button id="share-download" class="btn btn-primary" type="button"><svg class="ico"><use href="#i-chevron"></use></svg><span data-i18n="share.download">Download card</span></button>
+              <button id="share-copy" class="btn btn-ghost" type="button"><span data-i18n="share.copy">Copy challenge</span></button>
+            </div>
+            <button id="share-native" class="btn btn-ghost btn-wide" type="button"><svg class="ico"><use href="#i-share"></use></svg><span data-i18n="share.native">Share…</span></button>
+            <div class="share-networks" aria-label="Share networks">
+              <button class="net fb" data-net="fb" type="button"><i>f</i><span data-i18n="share.fb">Facebook</span></button>
+              <button class="net reddit" data-net="reddit" type="button"><i>r</i><span data-i18n="share.reddit">Reddit</span></button>
+              <button class="net x" data-net="x" type="button"><i>X</i><span data-i18n="share.x">X</span></button>
+              <button class="net ig" data-net="ig" type="button"><i>ig</i><span data-i18n="share.ig">Instagram</span></button>
+              <button class="net tt" data-net="tt" type="button"><i>tt</i><span data-i18n="share.tt">TikTok</span></button>
+              <button class="net yt" data-net="yt" type="button"><i>yt</i><span data-i18n="share.yt">YouTube</span></button>
+              <button class="net wa" data-net="wa" type="button"><i>wa</i><span data-i18n="share.wa">WhatsApp</span></button>
+            </div>
+            <p id="share-hint" class="share-hint hidden"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HEALTH ================= -->
+    <section id="screen-health" class="screen modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card narrow health-card">
+        <span class="health-badge"><svg class="ico"><use href="#i-heart"></use></svg></span>
+        <h2 data-i18n="health.title">Play in moderation</h2>
+        <p class="health-body" data-i18n="health.body">You have been tending the sky garden for 45 minutes. Stretch your shoulders, blink slowly, and drink some water.</p>
+        <div class="health-actions">
+          <button id="health-break" class="btn btn-primary" type="button" data-i18n="health.break">Take a break</button>
+          <button id="health-continue" class="btn btn-ghost" type="button" data-i18n="health.continue">Back to the garden</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= DOMAIN LOCK ================= -->
+  <div id="domain-lock" class="screen domain-lock hidden" role="alertdialog" aria-modal="true">
+    <div class="domain-card">
+      <span class="domain-orb"><svg class="ico"><use href="#i-globe"></use></svg></span>
+      <span class="kicker">pipygames.com</span>
+      <h2 data-i18n="domain.title">This garden grows elsewhere</h2>
+      <p id="domain-desc" data-i18n="domain.desc">LUMIPOP is licensed to pipygames.com. Taking you home in 3 seconds.</p>
+      <div class="domain-count"><span id="domain-count">3</span><small data-i18n="domain.locked">Domain not licensed</small></div>
+      <div class="domain-bar"><i id="domain-bar"></i></div>
+      <a class="btn btn-primary" href="https://pipygames.com" data-i18n="domain.visit">Play the full game at pipygames.com</a>
+    </div>
+  </div>
+
+  <!-- ================= AD OVERLAY ================= -->
+  <div id="ad-screen" class="ad-screen hidden" aria-live="polite">
+    <div class="ad-box">
+      <span class="ad-spinner"></span>
+      <p id="ad-label" data-i18n="ads.playing">Advertisement</p>
+      <small>AD</small>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <noscript><div class="noscript">LUMIPOP needs JavaScript and WebGL. Please enable JavaScript and refresh.</div></noscript>
+
+  <script src="src/sdk/sdk.config.js"></script>
+  <script src="src/sdk/gamesdk.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
